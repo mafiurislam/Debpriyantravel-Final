@@ -44,9 +44,9 @@ class RouteHighlightController extends Controller
 
         if ($request->hasFile('image_file')) {
             $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $file->move(public_path('assets/images/banners'), $filename);
-            $validated['image'] = 'assets/images/banners/' . $filename;
+            $validated['image'] = 'assets/images/banners/'.$filename;
         }
 
         unset($validated['image_file']);

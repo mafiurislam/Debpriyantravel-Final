@@ -215,6 +215,12 @@
 
         <li class="menu-header">Website Sections</li>
 
+        <li class="menu-item {{ request()->routeIs('admin.card-sliders.*') ? 'active' : '' }}">
+          <a href="{{ route('admin.card-sliders.index') }}">
+            <i class="fa-solid fa-film"></i> Card Image Sliders (CRUD)
+          </a>
+        </li>
+
         <li class="menu-item {{ request()->routeIs('admin.sliders.*') ? 'active' : '' }}">
           <a href="{{ route('admin.sliders.index') }}">
             <i class="fa-solid fa-images"></i> 1. Hero Sliders

@@ -11,12 +11,13 @@ class TourPackageController extends Controller
     public function index()
     {
         $packages = TourPackage::orderBy('sort_order', 'asc')->get();
+
         return view('admin.packages.index', compact('packages'));
     }
 
     public function create()
     {
-        return view('admin.packages.form', ['package' => new TourPackage()]);
+        return view('admin.packages.form', ['package' => new TourPackage]);
     }
 
     public function store(Request $request)
@@ -32,18 +33,29 @@ class TourPackageController extends Controller
             'inclusions' => 'nullable|string',
             'image' => 'nullable|string|max:255',
             'image_file' => 'nullable|image|max:5120',
+            'slider_images' => 'nullable|array',
+            'slider_images.*' => 'nullable|string|max:255',
+            'replace_slider_files' => 'nullable|array',
+            'replace_slider_files.*' => 'nullable|image|max:5120',
+            'new_slider_paths' => 'nullable|array',
+            'new_slider_paths.*' => 'nullable|string|max:255',
+            'new_slider_files' => 'nullable|array',
+            'new_slider_files.*' => 'nullable|image|max:5120',
             'sort_order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/images'), $filename);
-            $validated['image'] = 'assets/images/' . $filename;
-        }
+        $resolved = TourPackage::resolveImagesFromRequest($request, $validated['image'] ?? null, null);
+        $validated['image'] = $resolved['image'];
+        $validated['images'] = $resolved['images'];
 
-        unset($validated['image_file']);
+        unset(
+            $validated['image_file'],
+            $validated['slider_images'],
+            $validated['replace_slider_files'],
+            $validated['new_slider_paths'],
+            $validated['new_slider_files']
+        );
 
         $validated['is_active'] = $request->has('is_active');
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
@@ -71,18 +83,29 @@ class TourPackageController extends Controller
             'inclusions' => 'nullable|string',
             'image' => 'nullable|string|max:255',
             'image_file' => 'nullable|image|max:5120',
+            'slider_images' => 'nullable|array',
+            'slider_images.*' => 'nullable|string|max:255',
+            'replace_slider_files' => 'nullable|array',
+            'replace_slider_files.*' => 'nullable|image|max:5120',
+            'new_slider_paths' => 'nullable|array',
+            'new_slider_paths.*' => 'nullable|string|max:255',
+            'new_slider_files' => 'nullable|array',
+            'new_slider_files.*' => 'nullable|image|max:5120',
             'sort_order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/images'), $filename);
-            $validated['image'] = 'assets/images/' . $filename;
-        }
+        $resolved = TourPackage::resolveImagesFromRequest($request, $validated['image'] ?? $package->image, $package->slider_images);
+        $validated['image'] = $resolved['image'];
+        $validated['images'] = $resolved['images'];
 
-        unset($validated['image_file']);
+        unset(
+            $validated['image_file'],
+            $validated['slider_images'],
+            $validated['replace_slider_files'],
+            $validated['new_slider_paths'],
+            $validated['new_slider_files']
+        );
 
         $validated['is_active'] = $request->has('is_active');
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
@@ -95,6 +118,7 @@ class TourPackageController extends Controller
     public function destroy(TourPackage $package)
     {
         $package->delete();
+
         return redirect()->route('admin.packages.index')->with('success', 'Tour Package deleted successfully!');
     }
 }

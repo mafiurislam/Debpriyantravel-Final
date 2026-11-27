@@ -35,7 +35,12 @@
               @if($vehicle->capacity)
               <span class="fleet-badge">{{ $vehicle->capacity }}</span>
               @endif
-              <img src="{{ asset($vehicle->image ?: 'assets/images/sedan.jpg') }}" alt="{{ $vehicle->name }}">
+              @include('partials.card-image-slider', [
+                'images' => $vehicle->slider_images,
+                'carouselId' => 'carRentalFleetCarousel-' . $vehicle->id,
+                'alt' => $vehicle->name,
+                'interval' => 2600 + ($loop->index * 200)
+              ])
             </div>
             <div class="fleet-body">
               <h3>{{ $vehicle->name }}</h3>
@@ -83,7 +88,18 @@
         <div class="col-lg-4 col-md-6">
           <div class="tour-card">
             <div class="tour-card-img">
-              <img src="{{ asset('assets/images/pkg-airport.jpg') }}" alt="Airport Pickup and Drop Kolkata">
+              @include('partials.card-image-slider', [
+                'images' => [
+                  'assets/images/pkg-airport.jpg',
+                  'assets/images/sedan.jpg',
+                  'assets/images/suv.jpg',
+                  'assets/images/banners/slide-travel-fleet.jpg',
+                  'assets/images/pkg-citytour.jpg',
+                ],
+                'carouselId' => 'carRentalPkgAirportCarousel',
+                'alt' => 'Airport Pickup and Drop Kolkata',
+                'interval' => 2600
+              ])
               <span class="tour-duration-badge">Fixed Fare</span>
             </div>
             <div class="tour-card-body">
@@ -104,7 +120,18 @@
         <div class="col-lg-4 col-md-6">
           <div class="tour-card">
             <div class="tour-card-img">
-              <img src="{{ asset('assets/images/pkg-citytour.jpg') }}" alt="Kolkata Local City Tour 8hr 80km">
+              @include('partials.card-image-slider', [
+                'images' => [
+                  'assets/images/pkg-citytour.jpg',
+                  'assets/images/kolkata-tour.webp',
+                  'assets/images/sedan.jpg',
+                  'assets/images/suv.jpg',
+                  'assets/images/pkg-airport.jpg',
+                ],
+                'carouselId' => 'carRentalPkgCityCarousel',
+                'alt' => 'Kolkata Local City Tour 8hr 80km',
+                'interval' => 2800
+              ])
               <span class="tour-duration-badge">8 Hrs / 80 Km</span>
             </div>
             <div class="tour-card-body">
@@ -125,7 +152,18 @@
         <div class="col-lg-4 col-md-6">
           <div class="tour-card">
             <div class="tour-card-img">
-              <img src="{{ asset('assets/images/tempo-large.jpg') }}" alt="Railway Station Pickup Drop Howrah Sealdah">
+              @include('partials.card-image-slider', [
+                'images' => [
+                  'assets/images/tempo-large.jpg',
+                  'assets/images/sedan.jpg',
+                  'assets/images/suv.jpg',
+                  'assets/images/fleet/tempo-12-seater.webp',
+                  'assets/images/pkg-airport.jpg',
+                ],
+                'carouselId' => 'carRentalPkgStationCarousel',
+                'alt' => 'Railway Station Pickup Drop Howrah Sealdah',
+                'interval' => 3000
+              ])
               <span class="tour-duration-badge">Punctual</span>
             </div>
             <div class="tour-card-body">

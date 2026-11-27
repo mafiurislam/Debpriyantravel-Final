@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -14,6 +14,7 @@ class AuthController extends Controller
         if (Auth::check()) {
             return redirect()->route('admin.dashboard');
         }
+
         return view('admin.login');
     }
 
@@ -33,6 +34,7 @@ class AuthController extends Controller
 
         if ($user && Auth::attempt(['id' => $user->id, 'password' => $password], $remember)) {
             $request->session()->regenerate();
+
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome to Debpriyan Travels Admin Dashboard!');
         }
 

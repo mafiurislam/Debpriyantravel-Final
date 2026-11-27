@@ -1,6 +1,6 @@
 /**
  * Debpriyan Travels - Main JavaScript
- * Handling Sticky Navbar, WhatsApp Dynamic Inquiries, Modals & UI Interactions
+ * Handling Sticky Navbar, WhatsApp Dynamic Inquiries, Modals, Automatic Card Image Sliders & UI Interactions
  */
 
 $(document).ready(function () {
@@ -31,10 +31,27 @@ $(document).ready(function () {
   // Hero Carousel Auto-slide Initialization
   const heroCarouselEl = document.getElementById('heroCarousel');
   if (heroCarouselEl && typeof bootstrap !== 'undefined') {
-    new bootstrap.Carousel(heroCarouselEl, {
+    const heroCarousel = new bootstrap.Carousel(heroCarouselEl, {
       interval: 4000,
       ride: 'carousel',
       pause: false
+    });
+    heroCarousel.cycle();
+  }
+
+  // Automatic Sequential Card Image Sliders Initialization (All Website Cards)
+  if (typeof bootstrap !== 'undefined') {
+    const cardCarousels = document.querySelectorAll('.card-image-carousel');
+    cardCarousels.forEach(function (carouselEl, idx) {
+      const customInterval = parseInt(carouselEl.getAttribute('data-bs-interval'), 10) || (2500 + (idx % 4) * 200);
+      const instance = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+        interval: customInterval,
+        ride: 'carousel',
+        pause: false,
+        wrap: true,
+        touch: true
+      });
+      instance.cycle();
     });
   }
 
@@ -169,4 +186,3 @@ $(document).ready(function () {
 
   console.log('Debpriyan Travels site initialized successfully.');
 });
-

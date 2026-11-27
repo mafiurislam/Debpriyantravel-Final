@@ -1,11 +1,11 @@
 @extends('admin.layout')
 
 @section('title', $service->exists ? 'Edit Service' : 'Add Service')
-@section('page_title', $service->exists ? 'Edit Core Service' : 'Add New Core Service')
+@section('page_title', $service->exists ? 'Edit Core Service & Sliding Images' : 'Add New Core Service')
 
 @section('content')
 
-<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 800px;">
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 920px;">
   <form action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @if($service->exists)
@@ -47,24 +47,7 @@
         <input type="text" name="btn_text" class="form-control" value="{{ old('btn_text', $service->btn_text ?? 'Book Service') }}">
       </div>
 
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Image Path</label>
-        <input type="text" name="image" class="form-control" value="{{ old('image', $service->image) }}" placeholder="assets/images/sedan.jpg">
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Or Upload Image</label>
-        <input type="file" name="image_file" class="form-control" accept="image/*">
-      </div>
-
-      @if($service->image)
-      <div class="col-12">
-        <div class="p-2 border rounded bg-light d-inline-block">
-          <small class="d-block text-muted mb-1">Current Card Image:</small>
-          <img src="{{ asset($service->image) }}" alt="Preview" style="max-height: 90px; border-radius: 6px;">
-        </div>
-      </div>
-      @endif
+      @include('admin.partials.card-slider-fields', ['model' => $service, 'sectionType' => 'service'])
 
       <div class="col-12">
         <label class="form-label fw-semibold">Pre-Filled WhatsApp Inquiry Message</label>
@@ -85,7 +68,7 @@
 
       <div class="col-12 mt-4 pt-3 border-top d-flex gap-2">
         <button type="submit" class="btn btn-primary px-4 rounded-pill fw-semibold">
-          <i class="fa-solid fa-save me-1"></i> {{ $service->exists ? 'Update Service' : 'Create Service' }}
+          <i class="fa-solid fa-save me-1"></i> {{ $service->exists ? 'Update Service & Slider Images' : 'Create Service' }}
         </button>
         <a href="{{ route('admin.services.index') }}" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
       </div>

@@ -109,11 +109,14 @@
               <i class="{{ $service->icon ?: 'fa-solid fa-car' }}"></i>
               <h5>{{ $service->title }}</h5>
             </div>
-            @if($service->image)
             <div class="service-card-img-wrap">
-              <img src="{{ asset($service->image) }}" alt="{{ $service->title }}">
+              @include('partials.card-image-slider', [
+                'images' => $service->slider_images,
+                'carouselId' => 'homeServiceCarousel-' . $service->id,
+                'alt' => $service->title,
+                'interval' => 2500 + ($loop->index * 200)
+              ])
             </div>
-            @endif
             <div class="service-card-body">
               @if($service->bengali_subtitle)
               <span class="service-bengali-subtitle">{{ $service->bengali_subtitle }}</span>
@@ -133,7 +136,7 @@
     </div>
   </section>
 
-  <!-- ================= 4 CATEGORY CARDS ================= -->
+  <!-- ================= CATEGORY CARDS ================= -->
   <section class="section-padding">
     <div class="container">
       <div class="row align-items-center mb-4">
@@ -153,7 +156,14 @@
         @foreach($specializations as $spec)
         <div class="col-lg-4 col-md-6">
           <div class="category-card">
-            <img src="{{ asset($spec->image) }}" alt="{{ $spec->title }}">
+            <div class="category-card-img-wrap">
+              @include('partials.card-image-slider', [
+                'images' => $spec->slider_images,
+                'carouselId' => 'homeSpecCarousel-' . $spec->id,
+                'alt' => $spec->title,
+                'interval' => 2700 + ($loop->index * 250)
+              ])
+            </div>
             <h4>{{ $spec->title }}</h4>
             @if($spec->bengali_subtitle)
             <span class="bengali">{{ $spec->bengali_subtitle }}</span>
@@ -188,7 +198,12 @@
               @if($vehicle->capacity)
               <span class="fleet-badge">{{ $vehicle->capacity }}</span>
               @endif
-              <img src="{{ asset($vehicle->image ?: 'assets/images/sedan.jpg') }}" alt="{{ $vehicle->name }}">
+              @include('partials.card-image-slider', [
+                'images' => $vehicle->slider_images,
+                'carouselId' => 'homeFleetCarousel-' . $vehicle->id,
+                'alt' => $vehicle->name,
+                'interval' => 2600 + ($loop->index * 200)
+              ])
             </div>
             <div class="fleet-body">
               <h3>{{ $vehicle->name }}</h3>
@@ -234,7 +249,7 @@
         <div class="col">
           <div class="video-thumb-card" data-video-url="https://www.youtube.com/embed/{{ $vid->youtube_id }}?autoplay=1"
             title="{{ $vid->title }}">
-            <img src="{{ asset($vid->thumbnail ?: 'assets/images/video-thumb-1.webp') }}" alt="{{ $vid->title }}">
+            <img src="{{ asset($vid->thumbnail ?: 'assets/images/videos/video-thumb-1.webp') }}" alt="{{ $vid->title }}">
             <div class="video-thumb-overlay">
               <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
             </div>

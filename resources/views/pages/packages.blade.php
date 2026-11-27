@@ -33,7 +33,12 @@
         <div class="col-lg-4 col-md-6">
           <div class="tour-card">
             <div class="tour-card-img">
-              <img src="{{ asset($pkg->image ?: 'assets/images/pkg-digha.jpg') }}" alt="{{ $pkg->name }}">
+              @include('partials.card-image-slider', [
+                'images' => $pkg->slider_images,
+                'carouselId' => 'pkgCarousel-' . $pkg->id,
+                'alt' => $pkg->name,
+                'interval' => 2600 + ($loop->index * 200)
+              ])
               @if($pkg->duration)
               <span class="tour-duration-badge"><i class="fa-regular fa-clock me-1"></i> {{ $pkg->duration }}</span>
               @endif

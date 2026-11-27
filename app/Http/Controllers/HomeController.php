@@ -6,11 +6,9 @@ use App\Models\HeroSlider;
 use App\Models\RouteHighlight;
 use App\Models\Service;
 use App\Models\Specialization;
-use App\Models\VideoReview;
-use App\Models\Vehicle;
 use App\Models\TourPackage;
-use App\Models\Setting;
-use Illuminate\Http\Request;
+use App\Models\Vehicle;
+use App\Models\VideoReview;
 
 class HomeController extends Controller
 {
@@ -34,24 +32,29 @@ class HomeController extends Controller
     public function services()
     {
         $services = Service::where('is_active', true)->orderBy('sort_order', 'asc')->get();
+
         return view('pages.services', compact('services'));
     }
 
     public function packages()
     {
         $packages = TourPackage::where('is_active', true)->orderBy('sort_order', 'asc')->get();
+
         return view('pages.packages', compact('packages'));
     }
 
     public function carRental()
     {
         $vehicles = Vehicle::where('is_active', true)->orderBy('sort_order', 'asc')->get();
-        return view('pages.car-rental', compact('vehicles'));
+        $packages = TourPackage::where('is_active', true)->orderBy('sort_order', 'asc')->get();
+
+        return view('pages.car-rental', compact('vehicles', 'packages'));
     }
 
     public function busBooking()
     {
         $routeHighlight = RouteHighlight::first();
+
         return view('pages.bus-booking', compact('routeHighlight'));
     }
 

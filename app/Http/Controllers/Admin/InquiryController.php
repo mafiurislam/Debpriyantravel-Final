@@ -17,6 +17,7 @@ class InquiryController extends Controller
         }
 
         $inquiries = $query->paginate(15);
+
         return view('admin.inquiries.index', compact('inquiries'));
     }
 
@@ -28,12 +29,13 @@ class InquiryController extends Controller
 
         $inquiry->update($validated);
 
-        return back()->with('success', 'Inquiry status updated to ' . ucfirst($validated['status']));
+        return back()->with('success', 'Inquiry status updated to '.ucfirst($validated['status']));
     }
 
     public function destroy(Inquiry $inquiry)
     {
         $inquiry->delete();
+
         return back()->with('success', 'Inquiry record deleted successfully!');
     }
 }

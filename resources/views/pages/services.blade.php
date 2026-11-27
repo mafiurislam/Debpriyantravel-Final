@@ -44,8 +44,14 @@
           </div>
         </div>
         <div class="col-lg-6">
-          <img src="{{ asset($service->image ?: 'assets/images/banners/banner-routes.jpg') }}" alt="{{ $service->title }}"
-            class="img-fluid rounded-4 shadow">
+          <div class="service-detail-slider-wrap rounded-4 shadow overflow-hidden">
+            @include('partials.card-image-slider', [
+              'images' => $service->slider_images,
+              'carouselId' => 'pageServiceCarousel-' . $service->id,
+              'alt' => $service->title,
+              'interval' => 2700 + ($loop->index * 200)
+            ])
+          </div>
         </div>
       </div>
       @endforeach

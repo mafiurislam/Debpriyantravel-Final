@@ -1,11 +1,11 @@
 @extends('admin.layout')
 
 @section('title', $specialization->exists ? 'Edit Category' : 'Add Category')
-@section('page_title', $specialization->exists ? 'Edit Category Card' : 'Add Travel Category Card')
+@section('page_title', $specialization->exists ? 'Edit Category Card & Sliding Images' : 'Add Travel Category Card')
 
 @section('content')
 
-<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 800px;">
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 920px;">
   <form action="{{ $specialization->exists ? route('admin.specializations.update', $specialization) : route('admin.specializations.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @if($specialization->exists)
@@ -23,24 +23,7 @@
         <input type="text" name="bengali_subtitle" class="form-control" value="{{ old('bengali_subtitle', $specialization->bengali_subtitle) }}" placeholder="e.g. সমগ্র ভারত টিকিট বুকিং">
       </div>
 
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Image Path</label>
-        <input type="text" name="image" class="form-control" value="{{ old('image', $specialization->image) }}" placeholder="assets/images/banners/sujata-bus.jpg">
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Or Upload Image</label>
-        <input type="file" name="image_file" class="form-control" accept="image/*">
-      </div>
-
-      @if($specialization->image)
-      <div class="col-12">
-        <div class="p-2 border rounded bg-light d-inline-block">
-          <small class="d-block text-muted mb-1">Current Image:</small>
-          <img src="{{ asset($specialization->image) }}" alt="Preview" style="max-height: 90px; border-radius: 6px;">
-        </div>
-      </div>
-      @endif
+      @include('admin.partials.card-slider-fields', ['model' => $specialization, 'sectionType' => 'specialization'])
 
       <div class="col-md-6">
         <label class="form-label fw-semibold">Button Text</label>
@@ -66,7 +49,7 @@
 
       <div class="col-12 mt-4 pt-3 border-top d-flex gap-2">
         <button type="submit" class="btn btn-primary px-4 rounded-pill fw-semibold">
-          <i class="fa-solid fa-save me-1"></i> {{ $specialization->exists ? 'Update Category' : 'Create Category' }}
+          <i class="fa-solid fa-save me-1"></i> {{ $specialization->exists ? 'Update Category & Slider Images' : 'Create Category' }}
         </button>
         <a href="{{ route('admin.specializations.index') }}" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
       </div>

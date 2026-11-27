@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Database\Seeders\DatabaseSeeder;
+use App\Models\Service;
+use App\Models\Specialization;
+use App\Models\TourPackage;
 use App\Models\User;
+use App\Models\Vehicle;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -40,6 +44,43 @@ class ExampleTest extends TestCase
     }
 
     /**
+     * Test every card across all sections has at least 5 sliding images and renders carousels.
+     */
+    public function test_every_card_has_minimum_five_sliding_images(): void
+    {
+        foreach (Service::all() as $service) {
+            $this->assertGreaterThanOrEqual(5, count($service->slider_images), "Service {$service->title} must have at least 5 sliding images.");
+        }
+
+        foreach (Specialization::all() as $spec) {
+            $this->assertGreaterThanOrEqual(5, count($spec->slider_images), "Specialization {$spec->title} must have at least 5 sliding images.");
+        }
+
+        foreach (Vehicle::all() as $vehicle) {
+            $this->assertGreaterThanOrEqual(5, count($vehicle->slider_images), "Vehicle {$vehicle->name} must have at least 5 sliding images.");
+        }
+
+        foreach (TourPackage::all() as $pkg) {
+            $this->assertGreaterThanOrEqual(5, count($pkg->slider_images), "TourPackage {$pkg->name} must have at least 5 sliding images.");
+        }
+
+        $homeResp = $this->get('/');
+        $homeResp->assertStatus(200);
+        $homeResp->assertSee('card-image-carousel');
+        $homeResp->assertSee('homeServiceCarousel-1');
+        $homeResp->assertSee('homeSpecCarousel-1');
+        $homeResp->assertSee('homeFleetCarousel-1');
+
+        $packagesResp = $this->get('/packages');
+        $packagesResp->assertStatus(200);
+        $packagesResp->assertSee('pkgCarousel-1');
+
+        $carRentalResp = $this->get('/car-rental');
+        $carRentalResp->assertStatus(200);
+        $carRentalResp->assertSee('carRentalFleetCarousel-1');
+    }
+
+    /**
      * Test admin login and dashboard access.
      */
     public function test_admin_authentication_flow(): void
@@ -59,6 +100,7 @@ class ExampleTest extends TestCase
         // 3. Test all admin sections return 200 OK
         $adminUrls = [
             '/admin/dashboard',
+            '/admin/card-sliders',
             '/admin/sliders',
             '/admin/route-highlight',
             '/admin/services',
@@ -74,6 +116,42 @@ class ExampleTest extends TestCase
             $resp = $this->get($url);
             $resp->assertStatus(200);
         }
+    }
+
+    /**
+     * Test admin full CRUD for card sliding images (Add, Edit/Change, Delete).
+     */
+    public function test_admin_can_perform_crud_on_card_slider_images(): void
+    {
+        $user = User::first();
+        $this->actingAs($user);
+
+        $service = Service::first();
+        $initialCount = count($service->slider_images);
+        $this->assertGreaterThanOrEqual(5, $initialCount);
+
+        // 1. CREATE (Add a new slide image to card)
+        $addResp = $this->post("/admin/card-sliders/service/{$service->id}/images", [
+            'image_path' => 'assets/images/kolkata-tour.webp',
+        ]);
+        $addResp->assertRedirect();
+        $service->refresh();
+        $this->assertCount($initialCount + 1, $service->slider_images);
+        $this->assertEquals('assets/images/kolkata-tour.webp', $service->slider_images[$initialCount]);
+
+        // 2. UPDATE (Change/Replace a specific slide image inside the card)
+        $updateResp = $this->put("/admin/card-sliders/service/{$service->id}/images/1", [
+            'image_path' => 'assets/images/pkg-digha.jpg',
+        ]);
+        $updateResp->assertRedirect();
+        $service->refresh();
+        $this->assertEquals('assets/images/pkg-digha.jpg', $service->slider_images[1]);
+
+        // 3. DELETE (Delete a specific slide image from the card)
+        $deleteResp = $this->delete("/admin/card-sliders/service/{$service->id}/images/{$initialCount}");
+        $deleteResp->assertRedirect();
+        $service->refresh();
+        $this->assertCount($initialCount, $service->slider_images);
     }
 
     /**
@@ -107,8 +185,8 @@ class ExampleTest extends TestCase
         $this->actingAs($user);
 
         // 1. Test Service update
-        $service = \App\Models\Service::first();
-        $resp = $this->put('/admin/services/' . $service->id, [
+        $service = Service::first();
+        $resp = $this->put('/admin/services/'.$service->id, [
             'title' => 'Updated Dzire Rental',
             'bengali_subtitle' => 'আপডেটেড গাড়ি ভাড়া',
             'category' => 'Rental',

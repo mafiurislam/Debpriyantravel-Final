@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlider;
+use App\Models\Inquiry;
 use App\Models\Service;
 use App\Models\Specialization;
-use App\Models\VideoReview;
-use App\Models\Vehicle;
 use App\Models\TourPackage;
-use App\Models\Inquiry;
+use App\Models\Vehicle;
+use App\Models\VideoReview;
 
 class DashboardController extends Controller
 {

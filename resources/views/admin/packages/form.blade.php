@@ -1,11 +1,11 @@
 @extends('admin.layout')
 
 @section('title', $package->exists ? 'Edit Package' : 'Add Package')
-@section('page_title', $package->exists ? 'Edit Tour Package' : 'Add New Tour Package')
+@section('page_title', $package->exists ? 'Edit Tour Package & Sliding Images' : 'Add New Tour Package')
 
 @section('content')
 
-<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 800px;">
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 920px;">
   <form action="{{ $package->exists ? route('admin.packages.update', $package) : route('admin.packages.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @if($package->exists)
@@ -48,24 +48,7 @@
         <input type="text" name="highlights" class="form-control" value="{{ old('highlights', $package->highlights) }}" placeholder="e.g. Boat Cruise, Tiger Camp, Mangrove Safari, All Meals">
       </div>
 
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Image Path</label>
-        <input type="text" name="image" class="form-control" value="{{ old('image', $package->image) }}" placeholder="assets/images/pkg-sundarbans.jpg">
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Or Upload Package Image</label>
-        <input type="file" name="image_file" class="form-control" accept="image/*">
-      </div>
-
-      @if($package->image)
-      <div class="col-12">
-        <div class="p-2 border rounded bg-light d-inline-block">
-          <small class="d-block text-muted mb-1">Current Image:</small>
-          <img src="{{ asset($package->image) }}" alt="Preview" style="max-height: 90px; border-radius: 6px;">
-        </div>
-      </div>
-      @endif
+      @include('admin.partials.card-slider-fields', ['model' => $package, 'sectionType' => 'package'])
 
       <div class="col-md-6">
         <label class="form-label fw-semibold">Sort Order</label>
@@ -81,7 +64,7 @@
 
       <div class="col-12 mt-4 pt-3 border-top d-flex gap-2">
         <button type="submit" class="btn btn-primary px-4 rounded-pill fw-semibold">
-          <i class="fa-solid fa-save me-1"></i> {{ $package->exists ? 'Update Package' : 'Create Package' }}
+          <i class="fa-solid fa-save me-1"></i> {{ $package->exists ? 'Update Package & Slider Images' : 'Create Package' }}
         </button>
         <a href="{{ route('admin.packages.index') }}" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
       </div>

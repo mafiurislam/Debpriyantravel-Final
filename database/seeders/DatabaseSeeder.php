@@ -2,15 +2,15 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\HeroSlider;
 use App\Models\RouteHighlight;
 use App\Models\Service;
-use App\Models\Specialization;
-use App\Models\VideoReview;
-use App\Models\Vehicle;
-use App\Models\TourPackage;
 use App\Models\Setting;
+use App\Models\Specialization;
+use App\Models\TourPackage;
+use App\Models\User;
+use App\Models\Vehicle;
+use App\Models\VideoReview;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -69,7 +69,7 @@ class DatabaseSeeder extends Seeder
                 'bengali_title' => 'কলকাতা থেকে সমগ্র ভারতে নিরাপদ ও বিলাসবহুল ভ্রমণ',
                 'badge' => '24/7 Premium Bus Booking',
                 'description' => 'Daily AC deluxe & sleeper buses to Siliguri, Digha, Varanasi, Asansol, Delhi, Mumbai, Chennai, and Hyderabad. Comfortable pushback seats & certified drivers.',
-                'image' => 'assets/images/slider/slide-sujata-tempo.webp',
+                'image' => 'assets/images/banners/slide-sujata-tempo.webp',
                 'button_text' => 'Book Bus Ticket',
                 'button_link' => 'bus-booking',
                 'sort_order' => 1,
@@ -80,7 +80,7 @@ class DatabaseSeeder extends Seeder
                 'bengali_title' => 'আধুনিক গাড়ির বিশাল সম্ভার ও নির্ভরযোগ্য সেবা',
                 'badge' => 'Special Corporate Rates',
                 'description' => 'Hire Swift Dzire, Innova Crysta, and luxury tempo travellers for outstation trips, family holidays, airport transfers, and VIP corporate travel.',
-                'image' => 'assets/images/slider/slide-luxury-bus.jpg',
+                'image' => 'assets/images/banners/slide-luxury-bus.jpg',
                 'button_text' => 'Explore Fleet',
                 'button_link' => 'car-rental',
                 'sort_order' => 2,
@@ -91,7 +91,7 @@ class DatabaseSeeder extends Seeder
                 'bengali_title' => 'সরকারি দপ্তর ও কর্পোরেট প্রোটোকল ভ্রমণ সহায়তা',
                 'badge' => 'Govt & Corporate Partner',
                 'description' => 'Trusted transport vendor for West Bengal government departments, public sector units, and major corporate events across Bengal and East India.',
-                'image' => 'assets/images/slider/slide-tourist-coach.jpg',
+                'image' => 'assets/images/banners/slide-tourist-coach.jpg',
                 'button_text' => 'Corporate Inquiry',
                 'button_link' => 'services',
                 'sort_order' => 3,
@@ -102,7 +102,7 @@ class DatabaseSeeder extends Seeder
                 'bengali_title' => 'সুন্দরবন, দিঘা, দার্জিলিং ও মায়াপুর স্পেশাল প্যাকেজ',
                 'badge' => 'All Bengal & India Tours',
                 'description' => 'Customized group tours to Sundarbans, Digha-Mandarmani, Darjeeling-Gangtok hills, and Mayapur Iskcon. Complete transport, hotels & food included.',
-                'image' => 'assets/images/slider/slide-travel-fleet.jpg',
+                'image' => 'assets/images/banners/slide-travel-fleet.jpg',
                 'button_text' => 'View Packages',
                 'button_link' => 'packages',
                 'sort_order' => 4,
@@ -127,7 +127,7 @@ class DatabaseSeeder extends Seeder
             'address' => 'KOLKATA-700161',
         ]);
 
-        // 5. Core Services
+        // 5. Core Services (Each with minimum 5 sliding images)
         $services = [
             [
                 'title' => 'All India Ticket Booking',
@@ -136,6 +136,13 @@ class DatabaseSeeder extends Seeder
                 'description' => '',
                 'icon' => 'fa-solid fa-bus',
                 'image' => 'assets/images/banners/sujata-bus-banner.jpg',
+                'images' => [
+                    'assets/images/banners/sujata-bus-banner.jpg',
+                    'assets/images/bus-banner.webp',
+                    'assets/images/banners/slide-luxury-bus.jpg',
+                    'assets/images/banners/slide-tourist-coach.jpg',
+                    'assets/images/banners/banner-routes.jpg',
+                ],
                 'btn_text' => 'Book Bus Ticket',
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to book an All India Bus Ticket. Please share available bus routes, timings, and fare details.',
                 'sort_order' => 1,
@@ -148,6 +155,13 @@ class DatabaseSeeder extends Seeder
                 'description' => "Car type: Dzire\nCar: Private / Comercial both\nRate: ₹150/- per hour & ₹15 per km",
                 'icon' => 'fa-solid fa-car',
                 'image' => 'assets/images/sedan.jpg',
+                'images' => [
+                    'assets/images/sedan.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/pkg-airport.jpg',
+                    'assets/images/pkg-citytour.jpg',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                ],
                 'btn_text' => 'Book Car Rental',
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to inquire about Dzire Car Rental (Private / Commercial - Rs.150/hr & Rs.15/km). Please confirm availability.',
                 'sort_order' => 2,
@@ -160,6 +174,13 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Official protocol travel support, VIP delegations, government department transport contracts, and conference travel with top security standards.',
                 'icon' => 'fa-solid fa-landmark',
                 'image' => 'assets/images/suv.jpg',
+                'images' => [
+                    'assets/images/suv.jpg',
+                    'assets/images/sedan.jpg',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                    'assets/images/pkg-airport.jpg',
+                    'assets/images/tempo-large.jpg',
+                ],
                 'btn_text' => 'Official Booking',
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to inquire about Government Office Travel Support and official transport contracts.',
                 'sort_order' => 3,
@@ -172,6 +193,13 @@ class DatabaseSeeder extends Seeder
                 'description' => 'End-to-end corporate transport solutions, employee shuttle services, executive airport transfers, client visits, and business tour fleet management.',
                 'icon' => 'fa-solid fa-building',
                 'image' => 'assets/images/pkg-airport.jpg',
+                'images' => [
+                    'assets/images/pkg-airport.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/sedan.jpg',
+                    'assets/images/fleet/tempo-12-seater.webp',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                ],
                 'btn_text' => 'Corporate Inquiry',
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to inquire about Corporate Office Business Travel and employee transport solutions.',
                 'sort_order' => 4,
@@ -184,6 +212,13 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Affordable daily, weekly, and monthly car hire contracts for families, businesses, long-term visitors, and events with dedicated drivers and maintenance.',
                 'icon' => 'fa-solid fa-calendar-days',
                 'image' => 'assets/images/tempo-large.jpg',
+                'images' => [
+                    'assets/images/tempo-large.jpg',
+                    'assets/images/sedan.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/fleet/tempo-9-seater.jpg',
+                    'assets/images/fleet/tempo-16-seater.webp',
+                ],
                 'btn_text' => 'Book Monthly / Daily',
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to inquire about Gari Vara Daily/Monthly Rental options and package rates.',
                 'sort_order' => 5,
@@ -195,7 +230,14 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Events & Occasions',
                 'description' => 'Complete fleet arrangement for marriage parties (barat), family tours, picnics, and pilgrimage trips with decorated luxury cars and luxury tempo travellers.',
                 'icon' => 'fa-solid fa-champagne-glasses',
-                'image' => 'assets/images/slider/slide-tourist-coach.jpg',
+                'image' => 'assets/images/banners/slide-tourist-coach.jpg',
+                'images' => [
+                    'assets/images/banners/slide-tourist-coach.jpg',
+                    'assets/images/banners/slide-luxury-bus.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/sedan.jpg',
+                    'assets/images/fleet/tempo-26-seater.webp',
+                ],
                 'btn_text' => 'Book for Events',
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to inquire about Wedding and Event Fleet booking (Luxury cars and Tempo Travellers).',
                 'sort_order' => 6,
@@ -207,12 +249,19 @@ class DatabaseSeeder extends Seeder
             Service::create($service);
         }
 
-        // 6. Specializations / Core Categories
+        // 6. Specializations / Core Categories (Each with minimum 5 sliding images)
         $specializations = [
             [
                 'title' => 'Bus Ticket Booking',
                 'bengali_subtitle' => 'বাস টিকিট বুকিং',
                 'image' => 'assets/images/fleet/tempo-9-seater.jpg',
+                'images' => [
+                    'assets/images/fleet/tempo-9-seater.jpg',
+                    'assets/images/banners/sujata-bus-banner.jpg',
+                    'assets/images/bus-banner.webp',
+                    'assets/images/banners/slide-luxury-bus.jpg',
+                    'assets/images/banners/banner-routes.jpg',
+                ],
                 'btn_text' => 'Explore Routes',
                 'btn_link' => 'bus-booking',
                 'sort_order' => 1,
@@ -222,6 +271,13 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Car Rental',
                 'bengali_subtitle' => 'গাড়ি ভাড়া',
                 'image' => 'assets/images/sedan.jpg',
+                'images' => [
+                    'assets/images/sedan.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/pkg-airport.jpg',
+                    'assets/images/pkg-citytour.jpg',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                ],
                 'btn_text' => 'View Cabs',
                 'btn_link' => 'car-rental',
                 'sort_order' => 2,
@@ -231,6 +287,13 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Bus Rental',
                 'bengali_subtitle' => 'বাস ভাড়া',
                 'image' => 'assets/images/fleet/tempo-16-seater.webp',
+                'images' => [
+                    'assets/images/fleet/tempo-16-seater.webp',
+                    'assets/images/fleet/tempo-20-seater.webp',
+                    'assets/images/fleet/tempo-26-seater.webp',
+                    'assets/images/tempo-large.jpg',
+                    'assets/images/banners/slide-tourist-coach.jpg',
+                ],
                 'btn_text' => 'Hire Bus',
                 'btn_link' => 'services',
                 'sort_order' => 3,
@@ -247,35 +310,35 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Tempo Traveller Kolkata - Sujata Travels Review 1',
                 'youtube_id' => 'ae9BJzASXNI',
-                'thumbnail' => 'assets/images/video-thumb-1.webp',
+                'thumbnail' => 'assets/images/videos/video-thumb-1.webp',
                 'sort_order' => 1,
                 'is_active' => true,
             ],
             [
                 'title' => 'Tempo Traveller Kolkata - Sujata Travels Review 2',
                 'youtube_id' => '7yuJ33wLjzM',
-                'thumbnail' => 'assets/images/video-thumb-2.webp',
+                'thumbnail' => 'assets/images/videos/video-thumb-2.webp',
                 'sort_order' => 2,
                 'is_active' => true,
             ],
             [
                 'title' => 'Tempo Traveller Kolkata - Sujata Travels Review 3',
                 'youtube_id' => 'LCvxVKEv7O0',
-                'thumbnail' => 'assets/images/video-thumb-3.webp',
+                'thumbnail' => 'assets/images/videos/video-thumb-3.webp',
                 'sort_order' => 3,
                 'is_active' => true,
             ],
             [
                 'title' => 'Tempo Traveller Kolkata - Sujata Travels Review 4',
                 'youtube_id' => 'AfLAY3lyPmM',
-                'thumbnail' => 'assets/images/video-thumb-4.webp',
+                'thumbnail' => 'assets/images/videos/video-thumb-4.webp',
                 'sort_order' => 4,
                 'is_active' => true,
             ],
             [
                 'title' => 'Tempo Traveller Kolkata - Sujata Travels Review 5',
                 'youtube_id' => 'oidGqW5EFn4',
-                'thumbnail' => 'assets/images/video-thumb-5.webp',
+                'thumbnail' => 'assets/images/videos/video-thumb-5.webp',
                 'sort_order' => 5,
                 'is_active' => true,
             ],
@@ -285,7 +348,7 @@ class DatabaseSeeder extends Seeder
             VideoReview::create($vid);
         }
 
-        // 8. Fleet Vehicles
+        // 8. Fleet Vehicles (Each with minimum 5 sliding images)
         $vehicles = [
             [
                 'name' => 'Maruti Swift Dzire Sedan',
@@ -296,6 +359,13 @@ class DatabaseSeeder extends Seeder
                 'rate_package' => 'Local Drop ₹899 | 8hr/80km ₹1,899',
                 'features' => 'Air Conditioned, Pushback Seats, Chauffeur / Self-drive option, Fuel-efficient',
                 'image' => 'assets/images/sedan.jpg',
+                'images' => [
+                    'assets/images/sedan.jpg',
+                    'assets/images/pkg-airport.jpg',
+                    'assets/images/pkg-citytour.jpg',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                    'assets/images/suv.jpg',
+                ],
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to book Swift Dzire Sedan (Rs.150/hr & Rs.15/km).',
                 'sort_order' => 1,
                 'is_active' => true,
@@ -309,6 +379,13 @@ class DatabaseSeeder extends Seeder
                 'rate_package' => 'Local Drop ₹1,599 | 8hr/80km ₹2,799',
                 'features' => 'Dual AC, Reclining Captain Seats, Premium Sound, Large Luggage Space',
                 'image' => 'assets/images/suv.jpg',
+                'images' => [
+                    'assets/images/suv.jpg',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                    'assets/images/pkg-airport.jpg',
+                    'assets/images/sedan.jpg',
+                    'assets/images/pkg-citytour.jpg',
+                ],
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to book Innova Crysta SUV.',
                 'sort_order' => 2,
                 'is_active' => true,
@@ -322,6 +399,14 @@ class DatabaseSeeder extends Seeder
                 'rate_package' => 'Outstation / Family Tour Special Rate',
                 'features' => 'Pushback 2x1 & 2x2 luxury seats, AC vents per seat, LED TV, Charging ports',
                 'image' => 'assets/images/tempo-large.jpg',
+                'images' => [
+                    'assets/images/tempo-large.jpg',
+                    'assets/images/fleet/tempo-9-seater.jpg',
+                    'assets/images/fleet/tempo-12-seater.webp',
+                    'assets/images/fleet/tempo-16-seater.webp',
+                    'assets/images/fleet/tempo-20-seater.webp',
+                    'assets/images/fleet/tempo-26-seater.webp',
+                ],
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to inquire about Tempo Traveller hire.',
                 'sort_order' => 3,
                 'is_active' => true,
@@ -334,7 +419,14 @@ class DatabaseSeeder extends Seeder
                 'rate_km' => 'Contract Basis',
                 'rate_package' => 'All India Permit Coach',
                 'features' => 'Air Suspension, Chilled AC, Reclining Seats / Sleepers, Large boot space',
-                'image' => 'assets/images/slider/slide-luxury-bus.jpg',
+                'image' => 'assets/images/banners/slide-luxury-bus.jpg',
+                'images' => [
+                    'assets/images/banners/slide-luxury-bus.jpg',
+                    'assets/images/banners/slide-tourist-coach.jpg',
+                    'assets/images/bus-banner.webp',
+                    'assets/images/banners/sujata-bus-banner.jpg',
+                    'assets/images/banners/slide-sujata-tempo.webp',
+                ],
                 'whatsapp_message' => 'Hello Debpriyan Travels, I want to hire Luxury Bus / Coach.',
                 'sort_order' => 4,
                 'is_active' => true,
@@ -345,7 +437,7 @@ class DatabaseSeeder extends Seeder
             Vehicle::create($veh);
         }
 
-        // 9. Tour Packages
+        // 9. Tour Packages (Each with minimum 5 sliding images)
         $packages = [
             [
                 'name' => 'Sundarbans Wildlife & Mangrove Safari',
@@ -356,7 +448,14 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Experience Royal Bengal Tiger habitats, thrilling boat safari, Sajnekhali watchtower, canopy walk, and local cultural Baul songs.',
                 'highlights' => 'Boat Cruise, Tiger Camp, Mangrove Safari, All Meals, Kolkata pickup',
                 'inclusions' => 'Pick & Drop from Kolkata, Boat Cruise, Forest Entry, AC/Non-AC Stay, All Meals',
-                'image' => 'assets/images/pkg-sundarbans.jpg',
+                'image' => 'assets/images/pkg-sundarban.jpg',
+                'images' => [
+                    'assets/images/pkg-sundarban.jpg',
+                    'assets/images/pkg-digha.jpg',
+                    'assets/images/kolkata-tour.webp',
+                    'assets/images/tempo-large.jpg',
+                    'assets/images/suv.jpg',
+                ],
                 'sort_order' => 1,
                 'is_active' => true,
             ],
@@ -370,6 +469,13 @@ class DatabaseSeeder extends Seeder
                 'highlights' => 'Sea Beach Resort, Private AC Cab / Tempo, Local Sightseeing, Water Sports guidance',
                 'inclusions' => 'AC Vehicle, Deluxe Hotel Stay, Breakfast, Sightseeing',
                 'image' => 'assets/images/pkg-digha.jpg',
+                'images' => [
+                    'assets/images/pkg-digha.jpg',
+                    'assets/images/pkg-sundarban.jpg',
+                    'assets/images/sedan.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/fleet/tempo-12-seater.webp',
+                ],
                 'sort_order' => 2,
                 'is_active' => true,
             ],
@@ -382,7 +488,14 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Marvel at Kanchenjunga sunrise from Tiger Hill, Batasia Loop, tea gardens, Tsomgo Lake, Baba Mandir, and MG Marg.',
                 'highlights' => 'Tiger Hill, Batasia Loop, Mirik Lake, Tsomgo Lake, Gangtok local',
                 'inclusions' => 'NJP / Bagdogra Pick & Drop, Mountain View Hotel, Breakfast & Dinner, Permit support',
-                'image' => 'assets/images/pkg-darjeeling.jpg',
+                'image' => 'assets/images/kolkata-tour.webp',
+                'images' => [
+                    'assets/images/kolkata-tour.webp',
+                    'assets/images/pkg-citytour.jpg',
+                    'assets/images/suv.jpg',
+                    'assets/images/fleet/tempo-16-seater.webp',
+                    'assets/images/banners/slide-travel-fleet.jpg',
+                ],
                 'sort_order' => 3,
                 'is_active' => true,
             ],
@@ -396,6 +509,13 @@ class DatabaseSeeder extends Seeder
                 'highlights' => 'ISKCON TOVP Temple, Ganges Aarti, Chaitanya Mahaprabhu birthplace, Prasadam',
                 'inclusions' => 'Same-day AC Cab / Tempo, Toll & Parking, Driver allowance',
                 'image' => 'assets/images/pkg-mayapur.jpg',
+                'images' => [
+                    'assets/images/pkg-mayapur.jpg',
+                    'assets/images/pkg-citytour.jpg',
+                    'assets/images/kolkata-tour.webp',
+                    'assets/images/tempo-large.jpg',
+                    'assets/images/banners/slide-tourist-coach.jpg',
+                ],
                 'sort_order' => 4,
                 'is_active' => true,
             ],

@@ -11,12 +11,13 @@ class HeroSliderController extends Controller
     public function index()
     {
         $sliders = HeroSlider::orderBy('sort_order', 'asc')->get();
+
         return view('admin.sliders.index', compact('sliders'));
     }
 
     public function create()
     {
-        return view('admin.sliders.form', ['slider' => new HeroSlider()]);
+        return view('admin.sliders.form', ['slider' => new HeroSlider]);
     }
 
     public function store(Request $request)
@@ -36,9 +37,9 @@ class HeroSliderController extends Controller
 
         if ($request->hasFile('image_file')) {
             $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $file->move(public_path('assets/images/slider'), $filename);
-            $validated['image'] = 'assets/images/slider/' . $filename;
+            $validated['image'] = 'assets/images/slider/'.$filename;
         }
 
         unset($validated['image_file']);
@@ -77,9 +78,9 @@ class HeroSliderController extends Controller
 
         if ($request->hasFile('image_file')) {
             $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $file->move(public_path('assets/images/slider'), $filename);
-            $validated['image'] = 'assets/images/slider/' . $filename;
+            $validated['image'] = 'assets/images/slider/'.$filename;
         }
 
         unset($validated['image_file']);
@@ -95,6 +96,7 @@ class HeroSliderController extends Controller
     public function destroy(HeroSlider $slider)
     {
         $slider->delete();
+
         return redirect()->route('admin.sliders.index')->with('success', 'Hero slide deleted successfully!');
     }
 }

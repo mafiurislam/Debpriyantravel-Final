@@ -11,12 +11,13 @@ class VideoReviewController extends Controller
     public function index()
     {
         $videos = VideoReview::orderBy('sort_order', 'asc')->get();
+
         return view('admin.videos.index', compact('videos'));
     }
 
     public function create()
     {
-        return view('admin.videos.form', ['video' => new VideoReview()]);
+        return view('admin.videos.form', ['video' => new VideoReview]);
     }
 
     public function store(Request $request)
@@ -37,15 +38,15 @@ class VideoReviewController extends Controller
 
         if ($request->hasFile('thumbnail_file')) {
             $file = $request->file('thumbnail_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $file->move(public_path('assets/images'), $filename);
-            $validated['thumbnail'] = 'assets/images/' . $filename;
+            $validated['thumbnail'] = 'assets/images/'.$filename;
         }
 
         unset($validated['thumbnail_file']);
 
         if (empty($validated['thumbnail'])) {
-            $validated['thumbnail'] = 'https://img.youtube.com/vi/' . $validated['youtube_id'] . '/hqdefault.jpg';
+            $validated['thumbnail'] = 'https://img.youtube.com/vi/'.$validated['youtube_id'].'/hqdefault.jpg';
         }
 
         $validated['is_active'] = $request->has('is_active');
@@ -79,9 +80,9 @@ class VideoReviewController extends Controller
 
         if ($request->hasFile('thumbnail_file')) {
             $file = $request->file('thumbnail_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $file->move(public_path('assets/images'), $filename);
-            $validated['thumbnail'] = 'assets/images/' . $filename;
+            $validated['thumbnail'] = 'assets/images/'.$filename;
         }
 
         unset($validated['thumbnail_file']);
@@ -97,6 +98,7 @@ class VideoReviewController extends Controller
     public function destroy(VideoReview $video)
     {
         $video->delete();
+
         return redirect()->route('admin.videos.index')->with('success', 'Customer video review deleted successfully!');
     }
 }

@@ -11,12 +11,13 @@ class VehicleController extends Controller
     public function index()
     {
         $vehicles = Vehicle::orderBy('sort_order', 'asc')->get();
+
         return view('admin.vehicles.index', compact('vehicles'));
     }
 
     public function create()
     {
-        return view('admin.vehicles.form', ['vehicle' => new Vehicle()]);
+        return view('admin.vehicles.form', ['vehicle' => new Vehicle]);
     }
 
     public function store(Request $request)
@@ -31,19 +32,30 @@ class VehicleController extends Controller
             'features' => 'nullable|string',
             'image' => 'nullable|string|max:255',
             'image_file' => 'nullable|image|max:5120',
+            'slider_images' => 'nullable|array',
+            'slider_images.*' => 'nullable|string|max:255',
+            'replace_slider_files' => 'nullable|array',
+            'replace_slider_files.*' => 'nullable|image|max:5120',
+            'new_slider_paths' => 'nullable|array',
+            'new_slider_paths.*' => 'nullable|string|max:255',
+            'new_slider_files' => 'nullable|array',
+            'new_slider_files.*' => 'nullable|image|max:5120',
             'whatsapp_message' => 'nullable|string',
             'sort_order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/images'), $filename);
-            $validated['image'] = 'assets/images/' . $filename;
-        }
+        $resolved = Vehicle::resolveImagesFromRequest($request, $validated['image'] ?? null, null);
+        $validated['image'] = $resolved['image'];
+        $validated['images'] = $resolved['images'];
 
-        unset($validated['image_file']);
+        unset(
+            $validated['image_file'],
+            $validated['slider_images'],
+            $validated['replace_slider_files'],
+            $validated['new_slider_paths'],
+            $validated['new_slider_files']
+        );
 
         $validated['is_active'] = $request->has('is_active');
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
@@ -70,19 +82,30 @@ class VehicleController extends Controller
             'features' => 'nullable|string',
             'image' => 'nullable|string|max:255',
             'image_file' => 'nullable|image|max:5120',
+            'slider_images' => 'nullable|array',
+            'slider_images.*' => 'nullable|string|max:255',
+            'replace_slider_files' => 'nullable|array',
+            'replace_slider_files.*' => 'nullable|image|max:5120',
+            'new_slider_paths' => 'nullable|array',
+            'new_slider_paths.*' => 'nullable|string|max:255',
+            'new_slider_files' => 'nullable|array',
+            'new_slider_files.*' => 'nullable|image|max:5120',
             'whatsapp_message' => 'nullable|string',
             'sort_order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/images'), $filename);
-            $validated['image'] = 'assets/images/' . $filename;
-        }
+        $resolved = Vehicle::resolveImagesFromRequest($request, $validated['image'] ?? $vehicle->image, $vehicle->slider_images);
+        $validated['image'] = $resolved['image'];
+        $validated['images'] = $resolved['images'];
 
-        unset($validated['image_file']);
+        unset(
+            $validated['image_file'],
+            $validated['slider_images'],
+            $validated['replace_slider_files'],
+            $validated['new_slider_paths'],
+            $validated['new_slider_files']
+        );
 
         $validated['is_active'] = $request->has('is_active');
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
@@ -95,6 +118,7 @@ class VehicleController extends Controller
     public function destroy(Vehicle $vehicle)
     {
         $vehicle->delete();
+
         return redirect()->route('admin.vehicles.index')->with('success', 'Vehicle deleted successfully!');
     }
 }

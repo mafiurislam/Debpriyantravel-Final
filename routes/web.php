@@ -1,19 +1,20 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\CardSliderController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HeroSliderController;
+use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\Admin\RouteHighlightController;
 use App\Http\Controllers\Admin\ServiceController;
-use App\Http\Controllers\Admin\SpecializationController;
-use App\Http\Controllers\Admin\VideoReviewController;
-use App\Http\Controllers\Admin\VehicleController;
-use App\Http\Controllers\Admin\TourPackageController;
 use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\SpecializationController;
+use App\Http\Controllers\Admin\TourPackageController;
+use App\Http\Controllers\Admin\VehicleController;
+use App\Http\Controllers\Admin\VideoReviewController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InquiryController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,13 +33,13 @@ Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/inquiry/submit', [InquiryController::class, 'store'])->name('inquiry.store');
 
 // Legacy .html redirects for backward compatibility
-Route::get('/index.html', fn() => redirect('/', 301));
-Route::get('/about.html', fn() => redirect('/about', 301));
-Route::get('/services.html', fn() => redirect('/services', 301));
-Route::get('/packages.html', fn() => redirect('/packages', 301));
-Route::get('/car-rental.html', fn() => redirect('/car-rental', 301));
-Route::get('/bus-booking.html', fn() => redirect('/bus-booking', 301));
-Route::get('/contact.html', fn() => redirect('/contact', 301));
+Route::get('/index.html', fn () => redirect('/', 301));
+Route::get('/about.html', fn () => redirect('/about', 301));
+Route::get('/services.html', fn () => redirect('/services', 301));
+Route::get('/packages.html', fn () => redirect('/packages', 301));
+Route::get('/car-rental.html', fn () => redirect('/car-rental', 301));
+Route::get('/bus-booking.html', fn () => redirect('/bus-booking', 301));
+Route::get('/contact.html', fn () => redirect('/contact', 301));
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +59,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/', [DashboardController::class, 'index']);
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Central Card Sliding Images CRUD Manager (All Cards across Services, Categories, Fleet, Packages)
+        Route::get('/card-sliders', [CardSliderController::class, 'index'])->name('card-sliders.index');
+        Route::post('/card-sliders/{type}/{id}/images', [CardSliderController::class, 'storeImage'])->name('card-sliders.images.store');
+        Route::put('/card-sliders/{type}/{id}/images/{index}', [CardSliderController::class, 'updateImage'])->name('card-sliders.images.update');
+        Route::delete('/card-sliders/{type}/{id}/images/{index}', [CardSliderController::class, 'destroyImage'])->name('card-sliders.images.destroy');
 
         // Section 1: Hero Sliders
         Route::resource('sliders', HeroSliderController::class)->except(['show']);

@@ -1,11 +1,11 @@
 @extends('admin.layout')
 
 @section('title', $vehicle->exists ? 'Edit Vehicle' : 'Add Vehicle')
-@section('page_title', $vehicle->exists ? 'Edit Fleet Vehicle' : 'Add New Vehicle')
+@section('page_title', $vehicle->exists ? 'Edit Fleet Vehicle & Sliding Images' : 'Add New Vehicle')
 
 @section('content')
 
-<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 800px;">
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white" style="max-width: 920px;">
   <form action="{{ $vehicle->exists ? route('admin.vehicles.update', $vehicle) : route('admin.vehicles.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @if($vehicle->exists)
@@ -55,24 +55,7 @@
         <small class="text-muted">Separate multiple features with commas.</small>
       </div>
 
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Image Path</label>
-        <input type="text" name="image" class="form-control" value="{{ old('image', $vehicle->image) }}" placeholder="assets/images/sedan.jpg">
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label fw-semibold">Or Upload Vehicle Photo</label>
-        <input type="file" name="image_file" class="form-control" accept="image/*">
-      </div>
-
-      @if($vehicle->image)
-      <div class="col-12">
-        <div class="p-2 border rounded bg-light d-inline-block">
-          <small class="d-block text-muted mb-1">Current Vehicle Image:</small>
-          <img src="{{ asset($vehicle->image) }}" alt="Preview" style="max-height: 90px; border-radius: 6px;">
-        </div>
-      </div>
-      @endif
+      @include('admin.partials.card-slider-fields', ['model' => $vehicle, 'sectionType' => 'vehicle'])
 
       <div class="col-12">
         <label class="form-label fw-semibold">WhatsApp Inquiry Text</label>
@@ -93,7 +76,7 @@
 
       <div class="col-12 mt-4 pt-3 border-top d-flex gap-2">
         <button type="submit" class="btn btn-primary px-4 rounded-pill fw-semibold">
-          <i class="fa-solid fa-save me-1"></i> {{ $vehicle->exists ? 'Update Vehicle' : 'Save Vehicle' }}
+          <i class="fa-solid fa-save me-1"></i> {{ $vehicle->exists ? 'Update Vehicle & Slider Images' : 'Save Vehicle' }}
         </button>
         <a href="{{ route('admin.vehicles.index') }}" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
       </div>

@@ -28,7 +28,7 @@ class InquiryController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Your inquiry has been received! Our dispatch office will call you shortly.',
-                'inquiry' => $inquiry
+                'inquiry' => $inquiry,
             ]);
         }
 

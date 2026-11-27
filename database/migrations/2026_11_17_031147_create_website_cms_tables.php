@@ -50,6 +50,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('icon')->default('fa-solid fa-car');
             $table->string('image')->nullable();
+            $table->json('images')->nullable();
             $table->string('btn_text')->default('Book Service');
             $table->text('whatsapp_message')->nullable();
             $table->integer('sort_order')->default(0);
@@ -63,6 +64,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('bengali_subtitle')->nullable();
             $table->string('image')->default('assets/images/sedan.jpg');
+            $table->json('images')->nullable();
             $table->string('btn_text')->default('Explore');
             $table->string('btn_link')->default('#');
             $table->integer('sort_order')->default(0);
@@ -92,6 +94,7 @@ return new class extends Migration
             $table->string('rate_package')->nullable();
             $table->text('features')->nullable();
             $table->string('image')->nullable();
+            $table->json('images')->nullable();
             $table->text('whatsapp_message')->nullable();
             $table->integer('sort_order')->default(0);
             $table->boolean('is_active')->default(true);
@@ -110,6 +113,7 @@ return new class extends Migration
             $table->text('highlights')->nullable();
             $table->text('inclusions')->nullable();
             $table->string('image')->nullable();
+            $table->json('images')->nullable();
             $table->integer('sort_order')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();

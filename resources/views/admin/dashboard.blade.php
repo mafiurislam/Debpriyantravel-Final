@@ -25,7 +25,7 @@
         <div>
           <span class="text-muted small fw-semibold text-uppercase">3. Core Services</span>
           <h3 class="fw-bold mb-0 text-dark">{{ $counts['services'] }}</h3>
-          <small class="text-primary"><i class="fa-solid fa-car"></i> Featured solutions</small>
+          <small class="text-primary"><i class="fa-solid fa-car"></i> 5+ Sliding Images / Card</small>
         </div>
         <div class="stat-icon bg-info bg-opacity-10 text-info">
           <i class="fa-solid fa-car-side"></i>
@@ -38,7 +38,7 @@
         <div>
           <span class="text-muted small fw-semibold text-uppercase">5. Fleet / Vehicles</span>
           <h3 class="fw-bold mb-0 text-dark">{{ $counts['vehicles'] }}</h3>
-          <small class="text-warning"><i class="fa-solid fa-bus"></i> Cabs &amp; Tempos</small>
+          <small class="text-warning"><i class="fa-solid fa-bus"></i> 5+ Sliding Images / Card</small>
         </div>
         <div class="stat-icon bg-warning bg-opacity-10 text-warning">
           <i class="fa-solid fa-van-shuttle"></i>
@@ -64,7 +64,12 @@
   <div class="row g-3 mb-4">
     <div class="col-12">
       <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
-        <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-bolt text-warning me-2"></i> Section Management Shortcuts</h6>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <h6 class="fw-bold text-dark mb-0"><i class="fa-solid fa-bolt text-warning me-2"></i> Section Management &amp; Card Slider CRUD Shortcuts</h6>
+          <a href="{{ route('admin.card-sliders.index') }}" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
+            <i class="fa-solid fa-film me-1"></i> Manage All Card Sliding Images (Add / Edit / Delete)
+          </a>
+        </div>
         <div class="row g-2">
           <div class="col-md-3 col-6">
             <a href="{{ route('admin.sliders.index') }}" class="btn btn-outline-primary w-100 text-start py-2 rounded-3">
@@ -102,8 +107,8 @@
             </a>
           </div>
           <div class="col-md-3 col-6">
-            <a href="{{ route('admin.settings.index') }}" class="btn btn-outline-primary w-100 text-start py-2 rounded-3">
-              <i class="fa-solid fa-sliders me-2"></i> 8. Site Settings
+            <a href="{{ route('admin.card-sliders.index') }}" class="btn btn-primary w-100 text-start py-2 rounded-3 fw-semibold">
+              <i class="fa-solid fa-film me-2"></i> Card Sliders CRUD
             </a>
           </div>
         </div>
