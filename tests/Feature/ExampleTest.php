@@ -40,6 +40,8 @@ class ExampleTest extends TestCase
             $response = $this->get($url);
             $response->assertStatus(200);
             $response->assertSee('Debpriyan');
+            $response->assertSee('ডেভেলপমেন্ট বাই');
+            $response->assertSee('ওয়েবগ্রিড.স্টোর');
         }
     }
 
@@ -88,6 +90,13 @@ class ExampleTest extends TestCase
         // 1. Unauthenticated access to /admin redirects to /admin/login
         $response = $this->get('/admin/dashboard');
         $response->assertRedirect('/admin/login');
+
+        // 1b. Login page does not expose credentials or suggestions
+        $loginPage = $this->get('/admin/login');
+        $loginPage->assertStatus(200);
+        $loginPage->assertDontSee('adminat@12345');
+        $loginPage->assertDontSee('admin123');
+        $loginPage->assertDontSee('Authorized Credentials');
 
         // 2. Login with user ID adminat@12345 and password admin123
         $response = $this->post('/admin/login', [

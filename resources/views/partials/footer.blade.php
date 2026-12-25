@@ -73,7 +73,7 @@
 
     <div class="footer-bottom text-center">
       <p class="mb-0">
-        Copyright &copy; {{ date('Y') }} <strong>{{ \App\Models\Setting::get('site_name', 'Debpriyan Travels') }}</strong>. All Rights Reserved. | Built with PHP Laravel &amp; SQLite.
+        Copyright &copy; {{ date('Y') }} <strong>{{ \App\Models\Setting::get('site_name', 'Debpriyan Travels') }}</strong>. All Rights Reserved. | &copy; ডেভেলপমেন্ট বাই <strong>ওয়েবগ্রিড.স্টোর</strong>
       </p>
     </div>
   </div>

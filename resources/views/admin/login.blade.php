@@ -64,14 +64,6 @@
       background: #e69900;
       color: #031833;
     }
-    .demo-credentials {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 20px;
-      font-size: 0.85rem;
-    }
   </style>
 </head>
 
@@ -103,19 +95,13 @@
       </div>
       @endif
 
-      <div class="demo-credentials text-muted">
-        <div class="fw-bold text-dark mb-1"><i class="fa-solid fa-key text-warning me-1"></i> Authorized Credentials:</div>
-        <div>User ID: <code class="text-primary fw-bold">adminat@12345</code></div>
-        <div>Password: <code class="text-primary fw-bold">admin123</code></div>
-      </div>
-
-      <form action="{{ route('admin.login.submit') }}" method="POST">
+      <form action="{{ route('admin.login.submit') }}" method="POST" autocomplete="off">
         @csrf
         <div class="mb-3">
           <label class="form-label fw-semibold text-dark">User ID</label>
           <div class="input-group">
             <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
-            <input type="text" name="login" class="form-control" placeholder="adminat@12345" value="{{ old('login', 'adminat@12345') }}" required autofocus>
+            <input type="text" name="login" class="form-control" placeholder="Enter User ID" value="{{ old('login') }}" autocomplete="off" required autofocus>
           </div>
         </div>
 
@@ -123,13 +109,13 @@
           <label class="form-label fw-semibold text-dark">Password</label>
           <div class="input-group">
             <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-muted"></i></span>
-            <input type="password" name="password" class="form-control" placeholder="••••••••" value="admin123" required>
+            <input type="password" name="password" class="form-control" placeholder="Enter Password" autocomplete="new-password" required>
           </div>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="remember" id="remember" checked>
+            <input class="form-check-input" type="checkbox" name="remember" id="remember">
             <label class="form-check-label small text-muted" for="remember">Remember me</label>
           </div>
           <a href="{{ route('home') }}" class="small text-decoration-none text-muted"><i class="fa-solid fa-arrow-left"></i> Back to Site</a>
